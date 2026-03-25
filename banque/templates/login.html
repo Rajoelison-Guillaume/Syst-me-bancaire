@@ -1,0 +1,17 @@
+
+<h2>Connexion Client</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <div style="background-color: #f8d7da; padding: 10px; margin-bottom: 10px;">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Se connecter</button>
+</form>
+

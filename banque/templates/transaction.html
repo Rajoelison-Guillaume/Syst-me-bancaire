@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Transactions - Mada Bank{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2 class="text-center mb-4">💸 Gestion des Transactions</h2>
+
+    <!-- Formulaire d’ajout de transaction -->
+    <div class="card shadow p-4 mb-5">
+        <h4>Nouvelle transaction</h4>
+        <form method="POST" action="{% url 'transaction_view' %}">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="expediteur" class="form-label">Expéditeur</label>
+                    <select name="expediteur" class="form-select">
+                        <option value="">-- Sélectionner un compte --</option>
+                        {% for c in comptes %}
+                            <option value="{{ c.id }}">{{ c.numero_compte }} ({{ c.solde }} Ar)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-6 mb-3">
+                    <label for="recepteur" class="form-label">Récepteur</label>
+                    <select name="recepteur" class="form-select">
+                        <option value="">-- Sélectionner un compte --</option>
+                        {% for c in comptes %}
+                            <option value="{{ c.id }}">{{ c.numero_compte }} ({{ c.solde }} Ar)</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="montant" class="form-label">Montant</label>
+                    <input type="number" class="form-control" name="montant" min="1" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="type" class="form-label">Type de transaction</label>
+                    <select class="form-select" name="type" required>
+                        <option value="depot">Dépôt</option>
+                        <option value="retrait">Retrait</option>
+                        <option value="transfert">Transfert</option>
+                    </select>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100 mt-2">Effectuer la transaction</button>
+        </form>
+    </div>
+
+    <!-- Liste / historique des transactions -->
+    <div class="card shadow p-4">
+        <h4>Historique des transactions</h4>
+        {% if transactions %}
+            <table class="table table-striped mt-3">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Expéditeur</th>
+                        <th>Récepteur</th>
+                        <th>Type</th>
+                        <th>Montant (Ar)</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for t in transactions %}
+                    <tr>
+                        <td>{{ t.date_transaction|date:"d/m/Y H:i" }}</td>
+                        <td>
+                            {% if t.expediteur %}
+                                {{ t.expediteur.numero_compte }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if t.recepteur %}
+                                {{ t.recepteur.numero_compte }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+                        <td>{{ t.type_transaction|title }}</td>
+                        <td>{{ t.montant }}</td>
+                        <td>{{ t.description }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p class="text-muted mt-3">Aucune transaction enregistrée pour le moment.</p>
+        {% endif %}
+    </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Inscription d'un nouveau client</h2>
+
+{% if messages %}
+  {% for message in messages %}
+    <div style="background-color: #d4edda; padding: 10px; margin-bottom: 10px;">
+      {{ message }}
+    </div>
+  {% endfor %}
+{% endif %}
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Créer le client</button>
+</form>
+
+{% endblock %}

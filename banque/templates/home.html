@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord - Mada Bank{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">👋 Bienvenue {{ client.user.username }}</h2>
+
+    <h4>Vos comptes bancaires</h4>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Numéro de compte</th>
+                <th>Type</th>
+                <th>Solde (Ar)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for compte in comptes %}
+            <tr>
+                <td>{{ compte.numero_compte }}</td>
+                <td>{{ compte.type_compte|title }}</td>
+                <td>{{ compte.solde }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{% url 'transaction_view' %}" class="btn btn-primary mt-3">💸 Effectuer une transaction</a>
+</div>
+{% endblock %}
